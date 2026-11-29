@@ -60,6 +60,54 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
     ],
   },
   {
+    id: "create-doodle",
+    tabLabel: "Doodle",
+    group: "Create",
+    title: "Monochrome Doodle Studio",
+    subtitle:
+      "Draw custom transparent stickers with a 5-shade monochrome palette, adjustable brush size, undo, and eraser.",
+    imageSrc: "/screenshots/create-doodle.png",
+    imageAlt:
+      "Stick0ne Create Sticker Doodle tab showing drawing canvas, brush swatches, and 6pt stroke slider",
+    highlights: [
+      "5 curated monochrome swatches from pure white to deep charcoal",
+      "Adjustable stroke width from 2pt to 22pt with undo, eraser, and clear",
+      "Exports crisp high-resolution transparent PNG stickers",
+    ],
+  },
+  {
+    id: "create-badge",
+    tabLabel: "Badge",
+    group: "Create",
+    title: "Custom Typography Badges",
+    subtitle:
+      "Create sharp monochrome word badges in your exact casing with three contrast frame styles.",
+    imageSrc: "/screenshots/create-badge.png",
+    imageAlt:
+      "Stick0ne Create Sticker Badge tab showing Stick0ne preview and No Inset, Dark Inset, and Light Inset options",
+    highlights: [
+      "Live preview preserves uppercase and lowercase lettering exactly",
+      "Switch between No Inset, Dark Inset, and Light Inset styles",
+      "One tap on Save & Stick places the badge straight onto your canvas",
+    ],
+  },
+  {
+    id: "create-photo",
+    tabLabel: "Photo",
+    group: "Create",
+    title: "Photo Import & Custom Cutouts",
+    subtitle:
+      "Import from Photos or Camera and cut out clean transparent stickers using freehand lasso or geometric shapes.",
+    imageSrc: "/screenshots/create-photo.png",
+    imageAlt:
+      "Stick0ne Create Sticker Photo tab showing Photos and Camera import buttons",
+    highlights: [
+      "Import images directly from Android Photos or Camera",
+      "Built-in Photo Cutter with Lasso Cut, Circle, Rounded, and Crop modes",
+      "Generates clean transparent PNG cutouts ready for your screen",
+    ],
+  },
+  {
     id: "canvas",
     tabLabel: "Canvas",
     group: "Canvas",
@@ -105,54 +153,6 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       "Native Android WindowManager overlay (TYPE_APPLICATION_OVERLAY)",
       "Edge-to-edge cutout support and automatic hide in landscape mode",
       "Persistent foreground service restores stickers after reboot",
-    ],
-  },
-  {
-    id: "create-doodle",
-    tabLabel: "Doodle",
-    group: "Create",
-    title: "Monochrome Doodle Studio",
-    subtitle:
-      "Draw custom transparent stickers with a 5-shade monochrome palette, adjustable brush size, undo, and eraser.",
-    imageSrc: "/screenshots/create-doodle.png",
-    imageAlt:
-      "Stick0ne Create Sticker Doodle tab showing drawing canvas, brush swatches, and 6pt stroke slider",
-    highlights: [
-      "5 curated monochrome swatches from pure white to deep charcoal",
-      "Adjustable stroke width from 2pt to 22pt with undo, eraser, and clear",
-      "Exports crisp high-resolution transparent PNG stickers",
-    ],
-  },
-  {
-    id: "create-badge",
-    tabLabel: "Text Badge",
-    group: "Create",
-    title: "Custom Typography Badges",
-    subtitle:
-      "Create sharp monochrome word badges in your exact casing with three contrast frame styles.",
-    imageSrc: "/screenshots/create-badge.png",
-    imageAlt:
-      "Stick0ne Create Sticker Badge tab showing Stick0ne preview and No Inset, Dark Inset, and Light Inset options",
-    highlights: [
-      "Live preview preserves uppercase and lowercase lettering exactly",
-      "Switch between No Inset, Dark Inset, and Light Inset styles",
-      "One tap on Save & Stick places the badge straight onto your canvas",
-    ],
-  },
-  {
-    id: "create-photo",
-    tabLabel: "Photo Cutout",
-    group: "Create",
-    title: "Photo Import & Custom Cutouts",
-    subtitle:
-      "Import from Photos or Camera and cut out clean transparent stickers using freehand lasso or geometric shapes.",
-    imageSrc: "/screenshots/create-photo.png",
-    imageAlt:
-      "Stick0ne Create Sticker Photo tab showing Photos and Camera import buttons",
-    highlights: [
-      "Import images directly from Android Photos or Camera",
-      "Built-in Photo Cutter with Lasso Cut, Circle, Rounded, and Crop modes",
-      "Generates clean transparent PNG cutouts ready for your screen",
     ],
   },
   {

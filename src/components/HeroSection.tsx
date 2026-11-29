@@ -13,14 +13,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { DownloadButton } from "./DownloadButton";
 import { Stick0neWordmark } from "./Stick0neWordmark";
 
-const HERO_SCREENS = [
-  {
-    id: "canvas",
-    label: "Canvas",
-    caption: "2-finger scale, rotate & opacity",
-    src: "/screenshots/canvas.png",
-    alt: "Stick0ne placement canvas showing Mono Star sticker and transparency slider",
-  },
+const HERO_PRIMARY_TABS = [
   {
     id: "explore",
     label: "Explore",
@@ -30,26 +23,54 @@ const HERO_SCREENS = [
   },
   {
     id: "create",
+    label: "Create",
+  },
+  {
+    id: "canvas",
+    label: "Canvas",
+    caption: "2-finger scale, rotate & opacity",
+    src: "/screenshots/canvas.png",
+    alt: "Stick0ne placement canvas showing Mono Star sticker and transparency slider",
+  },
+] as const;
+
+const CREATE_SUB_TABS = [
+  {
+    id: "doodle",
     label: "Doodle",
     caption: "Custom monochrome brush studio",
     src: "/screenshots/create-doodle.png",
     alt: "Stick0ne monochrome doodle studio screen",
   },
   {
-    id: "engine",
-    label: "Stick Engine",
-    caption: "Transparent overlay preview",
-    src: "/screenshots/stick-modal.png",
-    alt: "Stick0ne Stick to Screen engine preview modal",
+    id: "badge",
+    label: "Badge",
+    caption: "Custom typography text badges",
+    src: "/screenshots/create-badge.png",
+    alt: "Stick0ne text badge creator with inset style selector",
+  },
+  {
+    id: "photo",
+    label: "Photo",
+    caption: "Photo import & custom cutouts",
+    src: "/screenshots/create-photo.png",
+    alt: "Stick0ne photo import and cutout studio screen",
   },
 ] as const;
 
 export function HeroSection() {
-  const [activeId, setActiveId] = useState<(typeof HERO_SCREENS)[number]["id"]>(
-    "canvas"
-  );
+  const [activeTab, setActiveTab] =
+    useState<(typeof HERO_PRIMARY_TABS)[number]["id"]>("explore");
+  const [activeCreateTab, setActiveCreateTab] =
+    useState<(typeof CREATE_SUB_TABS)[number]["id"]>("doodle");
+
   const current =
-    HERO_SCREENS.find((s) => s.id === activeId) ?? HERO_SCREENS[0];
+    activeTab === "create"
+      ? (CREATE_SUB_TABS.find((s) => s.id === activeCreateTab) ??
+          CREATE_SUB_TABS[0])
+      : activeTab === "canvas"
+        ? HERO_PRIMARY_TABS[2]
+        : HERO_PRIMARY_TABS[0];
 
   return (
     <section className="relative overflow-hidden border-b border-zinc-200/80 bg-white">
@@ -181,33 +202,62 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Quick switcher pills */}
-            <div className="mt-5 flex flex-col items-center gap-2">
+            {/* Quick switcher pills: Explore -> Create (Doodle, Badge, Photo) -> Canvas */}
+            <div className="mt-5 flex flex-col items-center gap-2.5">
               <div
                 role="tablist"
                 aria-label="Hero app screen switcher"
                 className="inline-flex flex-wrap justify-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 p-1.5 shadow-xs"
               >
-                {HERO_SCREENS.map((screen) => {
-                  const active = screen.id === activeId;
+                {HERO_PRIMARY_TABS.map((tab) => {
+                  const active = tab.id === activeTab;
                   return (
                     <button
-                      key={screen.id}
+                      key={tab.id}
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      onClick={() => setActiveId(screen.id)}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                         active
                           ? "bg-zinc-950 text-white shadow-xs"
                           : "text-zinc-600 hover:text-zinc-950 hover:bg-white"
                       }`}
                     >
-                      {screen.label}
+                      {tab.label}
                     </button>
                   );
                 })}
               </div>
+
+              {activeTab === "create" && (
+                <div
+                  role="tablist"
+                  aria-label="Create mode switcher"
+                  className="inline-flex items-center gap-1 rounded-full border border-indigo-200/80 bg-indigo-50/70 p-1 shadow-xs"
+                >
+                  {CREATE_SUB_TABS.map((sub) => {
+                    const subActive = sub.id === activeCreateTab;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={subActive}
+                        onClick={() => setActiveCreateTab(sub.id)}
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                          subActive
+                            ? "bg-indigo-600 text-white shadow-xs"
+                            : "text-indigo-900/70 hover:text-indigo-950 hover:bg-white/80"
+                        }`}
+                      >
+                        {sub.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <p className="text-xs text-zinc-500 font-medium">
                 {current.caption}
               </p>
