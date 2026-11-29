@@ -39,7 +39,7 @@ export function DownloadButton({
   const handleCopyEnv = async () => {
     try {
       await navigator.clipboard.writeText(
-        "NEXT_PUBLIC_APK_DOWNLOAD_URL=https://your-host.example/stick0ne-v1.0.0.apk"
+        "NEXT_PUBLIC_APK_DOWNLOAD_URL=https://github.com/Gowsan-S/stick0ne-website/releases/download/v1.0.0/stick0ne.apk"
       );
       setCopiedVar(true);
       setTimeout(() => setCopiedVar(false), 2000);

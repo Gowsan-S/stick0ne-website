@@ -67,11 +67,22 @@ export function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left copy column */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <div className="flex items-center justify-center lg:justify-start gap-3">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1.5">
               <Stick0neWordmark
                 spinZero
                 className="h-6 sm:h-7 w-auto text-zinc-950"
               />
+              <span className="text-xs sm:text-sm font-medium text-zinc-500">
+                · Developed solo by{" "}
+                <a
+                  href={siteConfig.developerInstagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-zinc-900 hover:text-indigo-600 transition-colors"
+                >
+                  {siteConfig.developerName}
+                </a>
+              </span>
             </div>
 
             <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">

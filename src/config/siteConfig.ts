@@ -9,12 +9,16 @@ export const siteConfig = {
   apkExactBytes: 52078320,
   minAndroid: "Android 7.0+ (API 24+)",
   distributionChannel: "Direct APK Download",
-  apkFileName: "stick0ne-v1.0.0-release.apk",
+  apkFileName: "stick0ne.apk",
   apkDownloadUrl: process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL?.trim() || "",
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "",
+  supportEmail:
+    process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ||
+    "stick0neofficial@gmail.com",
   supportEmailPlaceholder: "support@your-domain.com",
   instagramHandle: "stick0ne_official",
   instagramUrl: "https://www.instagram.com/stick0ne_official/",
+  developerInstagramHandle: "vibebyzer0",
+  developerInstagramUrl: "https://www.instagram.com/vibebyzer0/",
   copyrightYear: "2026",
   navLinks: [
     { label: "Features", href: "/#features" },

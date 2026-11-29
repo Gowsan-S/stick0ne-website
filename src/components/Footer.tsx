@@ -6,6 +6,17 @@ import { InstagramIcon } from "./InstagramIcon";
 import { Stick0neWordmark } from "./Stick0neWordmark";
 
 export function Footer() {
+  const instagramLinks = [
+    {
+      handle: siteConfig.instagramHandle,
+      href: siteConfig.instagramUrl,
+    },
+    {
+      handle: siteConfig.developerInstagramHandle,
+      href: siteConfig.developerInstagramUrl,
+    },
+  ];
+
   return (
     <footer className="border-t border-zinc-200 bg-[#FAFAFC]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -50,15 +61,26 @@ export function Footer() {
             <Link href="/terms" className="hover:text-zinc-950 transition-colors">
               Terms of Use
             </Link>
-            <a
-              href={siteConfig.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-zinc-700 hover:text-zinc-950 transition-colors"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              <span>@{siteConfig.instagramHandle}</span>
-            </a>
+            {instagramLinks.map((ig) => (
+              <a
+                key={ig.handle}
+                href={ig.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-zinc-700 hover:text-zinc-950 transition-colors"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                <span>@{ig.handle}</span>
+              </a>
+            ))}
+            {siteConfig.supportEmail && (
+              <a
+                href={`mailto:${siteConfig.supportEmail}`}
+                className="text-zinc-700 hover:text-zinc-950 transition-colors"
+              >
+                {siteConfig.supportEmail}
+              </a>
+            )}
           </div>
         </div>
 
@@ -68,8 +90,17 @@ export function Footer() {
             Independently built by{" "}
             <span className="font-semibold text-zinc-800">
               {siteConfig.developerName}
-            </span>
-            . All rights reserved.
+            </span>{" "}
+            (
+            <a
+              href={siteConfig.developerInstagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-zinc-700 hover:text-zinc-950 hover:underline"
+            >
+              @{siteConfig.developerInstagramHandle}
+            </a>
+            ). All rights reserved.
           </p>
           <p>
             Direct Android APK distribution ({siteConfig.applicationId}) • Not

@@ -106,6 +106,13 @@ export function DownloadSection() {
 
                   <dl className="mt-4 divide-y divide-zinc-200/80 text-sm">
                     <div className="flex items-center justify-between py-3 gap-4">
+                      <dt className="text-zinc-500">App Name</dt>
+                      <dd className="font-bold text-zinc-950">
+                        {siteConfig.appName}
+                      </dd>
+                    </div>
+
+                    <div className="flex items-center justify-between py-3 gap-4">
                       <dt className="flex items-center gap-2 text-zinc-500">
                         <Smartphone className="h-4 w-4 text-indigo-600" />
                         App Version

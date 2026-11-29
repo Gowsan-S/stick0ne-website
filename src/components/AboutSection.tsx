@@ -81,7 +81,16 @@ export function AboutSection() {
                 <strong className="font-semibold text-zinc-900">
                   {siteConfig.developerName}
                 </strong>{" "}
-                — with a straightforward goal: give Android users a clean,
+                (
+                <a
+                  href={siteConfig.developerInstagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+                >
+                  @{siteConfig.developerInstagramHandle}
+                </a>
+                ) — with a straightforward goal: give Android users a clean,
                 creative way to stick favorite graphics, handwritten doodles,
                 text badges, and personal photo cutouts directly onto their
                 screen while maintaining full control over placement and

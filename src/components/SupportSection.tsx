@@ -17,6 +17,19 @@ export function SupportSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const emailConfigured = hasConfiguredSupportEmail();
 
+  const socialProfiles = [
+    {
+      label: "Stick0ne Official Instagram",
+      handle: siteConfig.instagramHandle,
+      href: siteConfig.instagramUrl,
+    },
+    {
+      label: `Developer Instagram • ${siteConfig.developerName}`,
+      handle: siteConfig.developerInstagramHandle,
+      href: siteConfig.developerInstagramUrl,
+    },
+  ];
+
   return (
     <section
       id="support"
@@ -83,30 +96,35 @@ export function SupportSection() {
                 </div>
               </div>
 
-              <a
-                href={siteConfig.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 flex items-center justify-between gap-3 rounded-3xl border border-zinc-200 bg-[#FAFAFC] p-5 transition-all hover:border-zinc-300 hover:bg-white hover:shadow-sm"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 text-white shadow-xs">
-                    <InstagramIcon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                      Official Instagram
-                    </p>
-                    <p className="text-sm sm:text-base font-bold text-zinc-950">
-                      @{siteConfig.instagramHandle}
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700">
-                  Follow
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </span>
-              </a>
+              <div className="mt-4 space-y-3">
+                {socialProfiles.map((profile) => (
+                  <a
+                    key={profile.handle}
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 rounded-3xl border border-zinc-200 bg-[#FAFAFC] p-5 transition-all hover:border-zinc-300 hover:bg-white hover:shadow-sm"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-zinc-950 text-white shadow-xs">
+                        <InstagramIcon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                          {profile.label}
+                        </p>
+                        <p className="text-sm sm:text-base font-bold text-zinc-950">
+                          @{profile.handle}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700">
+                      Follow
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </span>
+                  </a>
+                ))}
+              </div>
             </RevealOnScroll>
           </div>
 
