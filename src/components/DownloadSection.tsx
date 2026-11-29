@@ -16,7 +16,10 @@ export function DownloadSection() {
   const apkConfigured = hasConfiguredApkUrl();
 
   return (
-    <section id="download" className="py-20 sm:py-24 bg-[#FAFAFC]">
+    <section
+      id="download"
+      className="border-t border-zinc-200/80 py-20 sm:py-24 bg-[#FAFAFC]"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll>
           <div className="relative overflow-hidden rounded-[2rem] border border-zinc-200 bg-white p-6 sm:p-10 lg:p-12 shadow-xl shadow-zinc-900/5">

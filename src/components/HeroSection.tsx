@@ -128,10 +128,10 @@ export function HeroSection() {
                 className="w-full sm:w-auto"
               />
               <a
-                href="#preview"
+                href="#features"
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-zinc-900 shadow-xs hover:bg-zinc-50 hover:border-zinc-400 transition-all"
               >
-                <span>Preview App Screens</span>
+                <span>Explore Features</span>
                 <ArrowRight className="h-4 w-4 text-zinc-500" />
               </a>
             </div>

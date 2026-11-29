@@ -46,9 +46,6 @@ export function Footer() {
             <Link href="/#features" className="hover:text-zinc-950 transition-colors">
               Features
             </Link>
-            <Link href="/#preview" className="hover:text-zinc-950 transition-colors">
-              App Preview
-            </Link>
             <Link href="/#download" className="hover:text-zinc-950 transition-colors">
               Download APK
             </Link>

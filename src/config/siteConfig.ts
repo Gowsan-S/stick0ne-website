@@ -22,7 +22,6 @@ export const siteConfig = {
   copyrightYear: "2026",
   navLinks: [
     { label: "Features", href: "/#features" },
-    { label: "Preview", href: "/#preview" },
     { label: "Download", href: "/#download" },
     { label: "Install Guide", href: "/#install" },
     { label: "About", href: "/#about" },
