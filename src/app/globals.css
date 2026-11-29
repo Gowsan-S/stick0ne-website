@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #fafafc;
+  color: #09090b;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle architectural grid background for hero and feature accents */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes spinZero {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stick0ne-zero-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinZero 1.6s linear infinite;
+}
+
+.stick0ne-zero-hover:hover .stick0ne-zero-target {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinZero 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stick0ne-zero-spin,
+  .stick0ne-zero-hover:hover .stick0ne-zero-target,
+  .animate-float-slow {
+    animation: none;
+  }
+}
